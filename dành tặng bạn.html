@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hiếu Xin Lỗi Vân ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    overflow:hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+    color:white;
+}
+
+.container{
+    position:relative;
+    z-index:2;
+}
+
+h1{
+    font-size:45px;
+    animation: glow 2s infinite alternate;
+}
+
+#message{
+    font-size:22px;
+    min-height:60px;
+    margin-top:20px;
+}
+
+button{
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    background:white;
+    color:#ff4b7d;
+    margin-top:20px;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#ff4b7d;
+    color:white;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 10px white;}
+    to{ text-shadow:0 0 25px red;}
+}
+
+/* Trái tim rơi */
+.heart{
+    position:absolute;
+    top:-10px;
+    font-size:20px;
+    animation: fall 5s linear infinite;
+}
+
+@keyframes fall{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(100vh);}
+}
+
+.hidden{
+    display:none;
+}
+
+#forgive{
+    font-size:28px;
+    margin-top:20px;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.1);}
+    100%{transform:scale(1);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>💔 Hiếu Xin Lỗi Vân💔</h1>
+    <div id="message"></div>
+    <button onclick="showForgive()">Vân Tha Lỗi Cho Hiếu Nhé? ❤️</button>
+    <div id="forgive" class="hidden">Cảm ơn Vân ❤️ Hiếu hứa sẽ không làm Vân buồn nữa!</div>
+</div>
+
+<!-- Nhạc nền -->
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-slowmotion.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+// Hiệu ứng gõ chữ
+const text = "Hiếu biết hiếu đã sai và làm Vân buồn. Hiếu thật sự hối hận và chỉ mong Vân mỉm cười lại thôi ❤️";
+let i = 0;
+
+function typeWriter(){
+    if(i < text.length){
+        document.getElementById("message").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50);
+    }
+}
+typeWriter();
+
+// Tạo trái tim rơi
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (3 + Math.random()*3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },5000);
+}
+
+setInterval(createHeart,300);
+
+// Khi bấm tha lỗi
+function showForgive(){
+    document.getElementById("forgive").classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
